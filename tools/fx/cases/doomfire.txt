@@ -1,0 +1,14 @@
+# doomfire option sets (each also runs with every seed and input)
+--burn-duration 0.5
+--burn-duration 0 --fire-speed 60
+--ghost-intensity 0 --burn-duration 1
+--ghost-intensity 1 --wind 1 --flame-height 1 --burn-duration 1
+--wind 0.01 --flame-height 0 --text-min-heat 0 --burn-duration 0.5
+--text-min-heat 1 --fire-speed 5 --burn-duration 1
+--fire-colors 000000 ffffff --final-gradient-stops ff0000 --final-gradient-steps 1 --final-gradient-direction diagonal --burn-duration 0.5
+--fire-colors 196 202 208 214 220 226 --final-gradient-stops 8A008A 00D1FF FFFFFF --final-gradient-steps 3 9 --final-gradient-direction horizontal --burn-duration 0.5
+--fire-colors ff8800 --final-gradient-stops 45 201 226 --final-gradient-steps 20 --final-gradient-direction radial --burn-duration 0.5
+--wind 0 --burn-duration 0.5
+!--wind 1.5
+!--ghost-intensity 1.5
+!--fire-speed 0

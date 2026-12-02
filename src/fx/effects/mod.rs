@@ -10,6 +10,7 @@ pub mod burn;
 pub mod colorshift;
 pub mod crumble;
 pub mod decrypt;
+pub mod doomfire;
 pub mod errorcorrect;
 pub mod expand;
 pub mod fireworks;
@@ -117,6 +118,7 @@ pub fn build(command: &EffectCommand) -> Option<Box<dyn Effect>> {
         )),
         EffectCommand::Slice(config) => Some(Box::new(slice::Slice::new(config.clone()))),
         EffectCommand::Sweep(config) => Some(Box::new(sweep::Sweep::new(config.clone()))),
+        EffectCommand::Doomfire(config) => Some(Box::new(doomfire::DoomFire::new(config.clone()))),
     }
 }
 

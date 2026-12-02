@@ -11,6 +11,7 @@ pub mod burn;
 pub mod colorshift;
 pub mod crumble;
 pub mod decrypt;
+pub mod doomfire;
 pub mod errorcorrect;
 pub mod expand;
 pub mod fireworks;
@@ -64,6 +65,8 @@ pub enum EffectCommand {
     Crumble(crumble::CrumbleConfig),
     /// Display a movie style decryption effect.
     Decrypt(decrypt::DecryptConfig),
+    /// The DOOM fire burns up from the bottom of the canvas, lighting the text from below.
+    Doomfire(doomfire::DoomFireConfig),
     /// Some characters start in the wrong position and are corrected in sequence.
     Errorcorrect(errorcorrect::ErrorCorrectConfig),
     /// Expands the text from a single point.
@@ -134,6 +137,7 @@ impl EffectCommand {
             EffectCommand::Colorshift(config) => Box::new(colorshift::ColorShift::new(config.clone())),
             EffectCommand::Crumble(config) => Box::new(crumble::Crumble::new(config.clone())),
             EffectCommand::Decrypt(config) => Box::new(decrypt::Decrypt::new(config.clone())),
+            EffectCommand::Doomfire(config) => Box::new(doomfire::DoomFire::new(config.clone())),
             EffectCommand::Errorcorrect(config) => Box::new(errorcorrect::ErrorCorrect::new(config.clone())),
             EffectCommand::Expand(config) => Box::new(expand::Expand::new(config.clone())),
             EffectCommand::Fireworks(config) => Box::new(fireworks::Fireworks::new(config.clone())),
@@ -176,6 +180,7 @@ impl EffectCommand {
             EffectCommand::Colorshift(_) => "colorshift",
             EffectCommand::Crumble(_) => "crumble",
             EffectCommand::Decrypt(_) => "decrypt",
+            EffectCommand::Doomfire(_) => "doomfire",
             EffectCommand::Errorcorrect(_) => "errorcorrect",
             EffectCommand::Expand(_) => "expand",
             EffectCommand::Fireworks(_) => "fireworks",

@@ -36,6 +36,8 @@ run_case() {
 # effect subcommands present in both implementations
 mapfile -t effects < <($RUST --help 2>/dev/null | sed -n '/Commands:/,/Options:/p' | awk '/^  [a-z]/ {print $1}' | grep -v help)
 for effect in "${effects[@]}"; do
+  # ttfx-only effects (doomfire) have no reference to compare against
+  $PY "$effect" --help >/dev/null 2>&1 || continue
   run_case "tty-$effect" basic.txt "$effect"
 done
 run_case "tty-no-eol" basic.txt --no-eol randomsequence
